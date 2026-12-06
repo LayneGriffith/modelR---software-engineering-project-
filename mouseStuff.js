@@ -27,7 +27,7 @@ function mousePressed() {
 
   // checks if the right arrow (button for switching floors) is pressed
   //checks if its within the buttons radius
-  if (dist(mouseX, mouseY, width / 2 + 220, height / 2 - 300) < 25) {
+  if (dist(mouseX, mouseY, width / 2 + 35, height - 30) < 25)  {
     //makes sure there is at least another floor to the right in the array to switch floors
     if (currentFloor < floors.length - 1) {
       //increase the current floor index to move to the next floor
