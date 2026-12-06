@@ -1,7 +1,10 @@
-//makes it so 10 pixels = 1 foot
+"use strict";
+//makes it so 10 pixels = 1 foot, super useful so users can input their real life vals in feet 
 let roomScale = 10;
 
+//creates a room class 
 class Room {
+ // creates initial properties for each room object 
   constructor(x, y, w, h, name, colour) {
     this.x = x;
     this.y = y;
@@ -17,50 +20,59 @@ class Room {
     this.furniture = [];
     this.roomElements = [];
   }
+  //calculates the square footage for the home/room
   calculateDimensions() {
     this.squareFeet = this.w * this.h;
   }
-
+//changes the width of a room when the slider is used to change it 
   changeWidth(newWidth) {
-    if (newWidth > 0) {
-      let widthDifference = newWidth - this.w;
+    //old code 
+    //if the new width is greater than 0 
+    // if (newWidth > 0) {
+    //   //calculate the difference in width 
+    //   let widthDifference = newWidth - this.w;
 
-      for (let i = 0; i < this.furniture.length; i++) {
-        let movingFurniture = this.furniture[i];
+      // for (let i = 0; i < this.furniture.length; i++) {
+      //   let movingFurniture = this.furniture[i];
 
-        if (movingFurniture.x + movingFurniture.w / 2 >= this.w - 0.5) {
-          movingFurniture.x = movingFurniture.x + widthDifference;
-        }
-      }
+      //   if (movingFurniture.x + movingFurniture.w / 2 >= this.w - 0.5) {
+      //     movingFurniture.x = movingFurniture.x + widthDifference;
+      //   }
+      // }
+    //sets the width equal to the new width and calculates the new dimeonsions 
       this.w = newWidth;
       this.calculateDimensions();
-    }
+    
   }
 
   changeLength(newLength) {
-    if (newLength > 0) {
-      let lengthDifference = newLength - this.h;
+    //old code for what could have been made!!
+    // if (newLength > 0) {
+    //   let lengthDifference = newLength - this.h;
 
-      for (let i = 0; i < this.furniture.length; i++) {
-        let movingFurniture = this.furniture[i];
+    //   for (let i = 0; i < this.furniture.length; i++) {
+    //     let movingFurniture = this.furniture[i];
 
-        if (movingFurniture.y + movingFurniture.l / 2 >= this.h - 0.5) {
-          movingFurniture.y = movingFurniture.y + lengthDifference;
-        }
-      }
-
+    //     if (movingFurniture.y + movingFurniture.l / 2 >= this.h - 0.5) {
+    //       movingFurniture.y = movingFurniture.y + lengthDifference;
+    //     }
+    //   }
+//sets the length equal to the new length and calculates the new dimensions 
       this.h = newLength;
       this.calculateDimensions();
-    }
+    
   }
-
+//display the room 
   display() {
+    //if the room is overlapping anything 
     if (this.isOverlapping === true) {
+      //colour it red 
       fill("red");
+      //otherwise will with its colour 
     } else {
       fill(this.colour);
     }
-
+//draw the room with no walls so the walls can be added seperately 
     noStroke();
 
     // Draw the room itself
@@ -75,29 +87,36 @@ class Room {
     stroke(0);
     strokeWeight(3);
 
-    // Top wall
+    // top wall 
     let doorOnTop = null;
 
+    //loop through all room elements in the room 
     for (let i = 0; i < this.roomElements.length; i++) {
+      //if the type of element is a door and it is located on the top wall 
       if (
         this.roomElements[i].type === "Door" &&
         this.roomElements[i].wall === "top"
       ) {
+        //stores the object 
         doorOnTop = this.roomElements[i];
       }
     }
-
+//if there is no door on top 
     if (doorOnTop === null) {
+      //draw the top wall normally 
       line(
         this.x * roomScale,
         this.y * roomScale,
         (this.x + this.w) * roomScale,
         this.y * roomScale
       );
+      //if there is a door on top 
     } else {
+      //calculate the doors start and end using its position and size 
       let doorStart = (this.x + doorOnTop.position) * roomScale;
       let doorEnd = doorStart + doorOnTop.size * roomScale;
 
+      //draw a line from the left edge to the door start 
       line(
         this.x * roomScale,
         this.y * roomScale,
@@ -105,6 +124,7 @@ class Room {
         this.y * roomScale
       );
 
+      //draws a line from the door end to the right edge 
       line(
         doorEnd,
         this.y * roomScale,
@@ -113,7 +133,8 @@ class Room {
       );
     }
 
-    // Bottom wall
+    // uses the exact same logic for drawing doors as gaps on the bottom, left and right walls 
+    //bottom wall
     let doorOnBottom = null;
 
     for (let i = 0; i < this.roomElements.length; i++) {
@@ -151,7 +172,7 @@ class Room {
       );
     }
 
-    // Left wall
+    // left wall
     let doorOnLeft = null;
 
     for (let i = 0; i < this.roomElements.length; i++) {
@@ -188,7 +209,7 @@ class Room {
         (this.y + this.h) * roomScale
       );
     }
-    // Right wall
+    // right wall
     let doorOnRight = null;
 
     for (let i = 0; i < this.roomElements.length; i++) {
@@ -225,7 +246,7 @@ class Room {
         (this.y + this.h) * roomScale
       );
     }
-    // Display room name
+    //  draws the room name 
     fill(0);
     noStroke();
     textAlign(CENTER, CENTER);
@@ -238,63 +259,65 @@ class Room {
     );
   }
 
+  //displays the room when in editing mode
   displayEditingRoom() {
-    //print(this.furniture);
-    //let editingScale = 40;
-    for (let i = 0; i < this.roomElements.length; i++) {}
-
+  //calculates the room width and height as the w and h in non editing mode multiplied by the editing room scale 
     let roomWidth = this.w * editingRoomScale;
     let roomHeight = this.h * editingRoomScale;
 
+    //if the rooms are overlapping, draw them red, if not draw them in their colour
     if (this.isOverlapping === true) {
       fill("red");
     } else {
       fill(this.colour);
     }
+    //dont fill the rectangle to draw walls seperately 
     noStroke;
 
-    rect(
-      width / 2 - roomWidth / 2,
-      height / 2 - roomHeight / 2,
-      roomWidth,
-      roomHeight
-    );
+    //calculating the edges of the room 
     let roomLeft = width / 2 - roomWidth / 2;
     let roomRight = width / 2 + roomWidth / 2;
     let roomTop = height / 2 - roomHeight / 2;
     let roomBottom = height / 2 + roomHeight / 2;
 
-    // Draw room fill
-    noStroke();
+    //draw the room using the above calculations 
     rect(roomLeft, roomTop, roomWidth, roomHeight);
 
-    // Draw walls
+    // drawing walls 
     stroke(0);
     strokeWeight(3);
 
     // Top wall
     let doorOnTop = null;
+    //loop through all room elements in the room being edited 
     for (let i = 0; i < this.roomElements.length; i++) {
+      //if the element is a door and is being placed on the top wall 
       if (
         this.roomElements[i].type === "Door" &&
         this.roomElements[i].wall === "top"
       ) {
+        //store that object 
         doorOnTop = this.roomElements[i];
+        //break because a door was found 
         break;
       }
     }
-
+  //if there is no door 
     if (doorOnTop === null) {
+      //draw the line regularily 
       line(roomLeft, roomTop, roomRight, roomTop);
+      //if there is a door 
     } else {
+      //calculate where the door should start and stop using the left edge, the doors size and position 
       let doorStart = roomLeft + doorOnTop.position * editingRoomScale;
       let doorEnd = doorStart + doorOnTop.size * editingRoomScale;
-
+//draw line from the left to the start of the door 
       line(roomLeft, roomTop, doorStart, roomTop);
+      //draw line from the end of the door to the right 
       line(doorEnd, roomTop, roomRight, roomTop);
     }
-
-    // Bottom wall
+//again, the rest of the walls follow the exact same steps/ 
+    // vottom wall
     let doorOnBottom = null;
     for (let i = 0; i < this.roomElements.length; i++) {
       if (
@@ -316,7 +339,7 @@ class Room {
       line(doorEnd, roomBottom, roomRight, roomBottom);
     }
 
-    // Left wall
+    // left wall
     let doorOnLeft = null;
     for (let i = 0; i < this.roomElements.length; i++) {
       if (
@@ -338,7 +361,7 @@ class Room {
       line(roomLeft, doorEnd, roomLeft, roomBottom);
     }
 
-    // Right wall
+    // right wall
     let doorOnRight = null;
     for (let i = 0; i < this.roomElements.length; i++) {
       if (
@@ -360,25 +383,28 @@ class Room {
       line(roomRight, doorEnd, roomRight, roomBottom);
     }
 
+    //loop through all of the furniture in the rooms array and display it 
     for (let i = 0; i < this.furniture.length; i++) {
       this.furniture[i].display();
     }
-    // Trashcan body
+    //draw a trash can 
+    // calculates the x and y values of the trashcan relative to the room 
     let trashX = width / 2 + roomWidth / 2 - 30;
     let trashY = height / 2 - roomHeight / 2 + 30;
     fill(230);
     stroke(40);
     strokeWeight(2);
     rectMode(CENTER);
+    //draws the trashcans body 
     rect(trashX, trashY + 5, 22, 25, 3);
 
-    // Trashcan lid
+    //draws its lid 
     rect(trashX, trashY - 10, 28, 4, 2);
 
-    // Handle
+    //draws its handle 
     rect(trashX, trashY - 15, 10, 3, 2);
 
-    // Vertical lines
+    //draws its ridges 
     line(trashX - 6, trashY - 5, trashX - 6, trashY + 14);
     line(trashX, trashY - 5, trashX, trashY + 14);
     line(trashX + 6, trashY - 5, trashX + 6, trashY + 14);
@@ -407,4 +433,18 @@ class Room {
     //otherwize, return that they do not
     return false;
   }
+  rotateRoom() {
+  let oldWidth = this.w;
+  let oldLength = this.h;
+
+  // Swap width and length
+  this.w = oldLength;
+  this.h = oldWidth;
+
+  // Keep the room centred in the same position
+  this.x = this.x + (oldWidth - this.w) / 2;
+  this.y = this.y + (oldLength - this.h) / 2;
+
+  this.calculateDimensions();
+}
 }

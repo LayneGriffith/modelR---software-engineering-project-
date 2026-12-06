@@ -1,40 +1,44 @@
+"use strict"
+//function to display grid design, helping users better position the floor plan
 function displayGrid() {
-
-  // Vertical lines
+  // draws vertical lines across the canvas while the x value of the last line is less than the width of the canvas. Each line is spaced one foot apart using the room scale.
   for (let x = 0; x <= width; x += roomScale) {
-
+    //by dividing the x value by the room scale, it converts the value back into feet, allowing the flooplan to be better translated to real life
     let footNumber = x / roomScale;
 
+    //if the foot number value is a multiple of 10
     if (footNumber % 10 === 0) {
+      //make the line thicker and darker
       stroke(150);
       strokeWeight(1.5);
-    } 
+    }
+    //if the foot number value is a multiple of 5
     else if (footNumber % 5 === 0) {
+      //make the line thick and darkish
       stroke(180);
       strokeWeight(1);
-    } 
+    }
+    //otherwise
     else {
+      //make the line thin and light
       stroke(200);
       strokeWeight(0.7);
     }
-
+    //draws the vertical like from the top to bottom of the canvas
     line(x, 0, x, height);
   }
 
-  // Horizontal lines
+  // does the same logic for horizontal lines
   for (let y = 0; y <= height; y += roomScale) {
-
     let footNumber = y / roomScale;
 
     if (footNumber % 10 === 0) {
       stroke(150);
       strokeWeight(1.5);
-    } 
-    else if (footNumber % 5 === 0) {
+    } else if (footNumber % 5 === 0) {
       stroke(180);
       strokeWeight(1);
-    } 
-    else {
+    } else {
       stroke(200);
       strokeWeight(0.7);
     }
@@ -43,28 +47,26 @@ function displayGrid() {
   }
 }
 
+//code I was going to add but didnt have time :))
 // function displayRoomWidthArrow(room){
-//    // Calculate the room's position and width in pixels
+
 //   let roomLeft = room.x * roomScale;
 //   let roomRight = (room.x + room.w) * roomScale;
 //   let roomTop = room.y * roomScale;
 
-//   // Position the arrow slightly above the room
+//
 //   let arrowY = roomTop - 15;
 
-//   // Draw the measurement line
 //   stroke(0);
 //   strokeWeight(1);
 //   line(roomLeft, arrowY, roomRight, arrowY);
 
-//   // Draw the arrowheads
 //   line(roomLeft, arrowY, roomLeft + 5, arrowY - 4);
 //   line(roomLeft, arrowY, roomLeft + 5, arrowY + 4);
 
 //   line(roomRight, arrowY, roomRight - 5, arrowY - 4);
 //   line(roomRight, arrowY, roomRight - 5, arrowY + 4);
 
-//   // Display the room width
 //   noStroke();
 //   fill(0);
 //   textAlign(CENTER, CENTER);
@@ -73,27 +75,23 @@ function displayGrid() {
 // }
 // function displayRoomLengthArrow(room) {
 
-//   // Calculate the room's position and length in pixels
+//
 //   let roomTop = room.y * roomScale;
 //   let roomBottom = (room.y + room.h) * roomScale;
 //   let roomLeft = room.x * roomScale;
 
-//   // Position the arrow slightly to the left of the room
 //   let arrowX = roomLeft - 15;
 
-//   // Draw the measurement line
 //   stroke(0);
 //   strokeWeight(1);
 //   line(arrowX, roomTop, arrowX, roomBottom);
 
-//   // Draw the arrowheads
 //   line(arrowX, roomTop, arrowX - 4, roomTop + 5);
 //   line(arrowX, roomTop, arrowX + 4, roomTop + 5);
 
 //   line(arrowX, roomBottom, arrowX - 4, roomBottom - 5);
 //   line(arrowX, roomBottom, arrowX + 4, roomBottom - 5);
 
-//   // Display the room length
 //   noStroke();
 //   fill(0);
 //   textAlign(CENTER, CENTER);
@@ -116,9 +114,6 @@ function displayGrid() {
 //       continue;
 //     }
 
-    
-
-//     // Check if the rooms touch horizontally
 //     let touching =
 //       abs(otherRoom.x - (room.x + room.w)) < 0.01 ||
 //       abs((otherRoom.x + otherRoom.w) - room.x) < 0.01;
@@ -142,12 +137,10 @@ function displayGrid() {
 //       continue;
 //     }
 
-//     // Check if the rooms are above or below each other
 //     let touching =
 //       abs(otherRoom.y - (room.y + room.h)) < 0.5 ||
 //       abs((otherRoom.y + otherRoom.h) - room.y) < 0.5;
 
-//     // Check if their horizontal edges overlap
 //     let horizontalOverlap =
 //       otherRoom.x < room.x + room.w &&
 //       otherRoom.x + otherRoom.w > room.x;
@@ -159,7 +152,6 @@ function displayGrid() {
 
 //   return connectedRooms;
 // }
- 
 
 // function displayCombinedWidthArrow(room) {
 //   let connectedRooms = findConnectedWidthRooms(room);
@@ -173,13 +165,10 @@ function displayGrid() {
 //   }
 // }
 
-// // Only draw the arrow once
 // if (room !== topmostRoom) {
 //   return;
 // }
 
-
-//   // Find the leftmost and rightmost edges
 //   let leftEdge = room.x;
 //   let rightEdge = room.x + room.w;
 
@@ -190,24 +179,20 @@ function displayGrid() {
 //     rightEdge = max(rightEdge, currentRoom.x + currentRoom.w);
 //   }
 
-//   // Convert measurements to pixels
 //   let roomLeft = leftEdge * roomScale;
 //   let roomRight = rightEdge * roomScale;
 //   let arrowY = room.y * roomScale - 15;
 
-//   // Draw the measurement line
 //   stroke(0);
 //   strokeWeight(1);
 //   line(roomLeft, arrowY, roomRight, arrowY);
 
-//   // Draw arrowheads
 //   line(roomLeft, arrowY, roomLeft + 5, arrowY - 4);
 //   line(roomLeft, arrowY, roomLeft + 5, arrowY + 4);
 
 //   line(roomRight, arrowY, roomRight - 5, arrowY - 4);
 //   line(roomRight, arrowY, roomRight - 5, arrowY + 4);
 
-//   // Display combined width
 //   noStroke();
 //   fill(0);
 //   textAlign(CENTER, CENTER);
@@ -219,7 +204,6 @@ function displayGrid() {
 
 //   let connectedRooms = findConnectedLengthRooms(room);
 
-//   // Find the leftmost room
 //   let leftmostRoom = room;
 
 //   for (let i = 0; i < connectedRooms.length; i++) {
@@ -228,12 +212,10 @@ function displayGrid() {
 //     }
 //   }
 
-//   // Only draw the arrow once
 //   if (room !== leftmostRoom) {
 //     return;
 //   }
 
-//   // Find the topmost and bottommost edges
 //   let topEdge = room.y;
 //   let bottomEdge = room.y + room.h;
 
@@ -244,26 +226,21 @@ function displayGrid() {
 //     bottomEdge = max(bottomEdge, currentRoom.y + currentRoom.h);
 //   }
 
-//   // Convert measurements to pixels
 //   let roomTop = topEdge * roomScale;
 //   let roomBottom = bottomEdge * roomScale;
 
-//   // Position the arrow to the left of the rooms
 //   let arrowX = leftmostRoom.x * roomScale - 15;
 
-//   // Draw the measurement line
 //   stroke(0);
 //   strokeWeight(1);
 //   line(arrowX, roomTop, arrowX, roomBottom);
 
-//   // Draw the arrowheads
 //   line(arrowX, roomTop, arrowX - 4, roomTop + 5);
 //   line(arrowX, roomTop, arrowX + 4, roomTop + 5);
 
 //   line(arrowX, roomBottom, arrowX - 4, roomBottom - 5);
 //   line(arrowX, roomBottom, arrowX + 4, roomBottom - 5);
 
-//   // Display the combined length
 //   noStroke();
 //   fill(0);
 //   textAlign(CENTER, CENTER);
