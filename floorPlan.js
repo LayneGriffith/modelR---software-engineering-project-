@@ -2,6 +2,7 @@ class floorPlan {
   //sets up the initial properties of the floorplan 
   constructor() {
     this.rooms = [];
+    this.hallways = [];
   }
 
   //adds a room to the floorplan
@@ -30,11 +31,15 @@ class floorPlan {
 
   //displays the floorplan 
   display() {
+    for (let i = 0; i < this.hallways.length; i++) {
+  this.hallways[i].display();
+}
     //loops through the rooms in the rooms array 
     for (let i = 0; i < this.rooms.length; i++) {
       //displays each of the rooms 
       this.rooms[i].display();
     }
+    
   }
 
   //checks of the rooms overlap
@@ -117,4 +122,212 @@ class floorPlan {
     }
     return false;
   }
+  attractRoomToHallway(room, hallway) {
+  let attractionDistance = 2;
+
+  // Room's right edge to hallway's left edge
+  if (
+    abs(room.x + room.w - hallway.x) <= attractionDistance &&
+    room.y < hallway.y + hallway.h &&
+    room.y + room.h > hallway.y
+  ) {
+    room.x = hallway.x - room.w;
+    return true;
+  }
+
+  // Room's left edge to hallway's right edge
+  if (
+    abs(room.x - (hallway.x + hallway.w)) <= attractionDistance &&
+    room.y < hallway.y + hallway.h &&
+    room.y + room.h > hallway.y
+  ) {
+    room.x = hallway.x + hallway.w;
+    return true;
+  }
+
+  // Room's bottom edge to hallway's top edge
+  if (
+    abs(room.y + room.h - hallway.y) <= attractionDistance &&
+    room.x < hallway.x + hallway.w &&
+    room.x + room.w > hallway.x
+  ) {
+    room.y = hallway.y - room.h;
+    return true;
+  }
+
+  // Room's top edge to hallway's bottom edge
+  if (
+    abs(room.y - (hallway.y + hallway.h)) <= attractionDistance &&
+    room.x < hallway.x + hallway.w &&
+    room.x + room.w > hallway.x
+  ) {
+    room.y = hallway.y + hallway.h;
+    return true;
+  }
+
+  return false;
+}
+  attractHallway(hallway1, hallway2) {
+  let attractionDistance = 2;
+
+  // Right edge to left edge
+  if (
+    abs(hallway1.x + hallway1.w - hallway2.x) <= attractionDistance &&
+    hallway1.y < hallway2.y + hallway2.h &&
+    hallway1.y + hallway1.h > hallway2.y
+  ) {
+    hallway2.x = hallway1.x + hallway1.w;
+    return true;
+  }
+
+  // Left edge to right edge
+  if (
+    abs(hallway1.x - (hallway2.x + hallway2.w)) <= attractionDistance &&
+    hallway1.y < hallway2.y + hallway2.h &&
+    hallway1.y + hallway1.h > hallway2.y
+  ) {
+    hallway2.x = hallway1.x - hallway2.w;
+    return true;
+  }
+
+  // Bottom edge to top edge
+  if (
+    abs(hallway1.y + hallway1.h - hallway2.y) <= attractionDistance &&
+    hallway1.x < hallway2.x + hallway2.w &&
+    hallway1.x + hallway1.w > hallway2.x
+  ) {
+    hallway2.y = hallway1.y + hallway1.h;
+    return true;
+  }
+
+  // Top edge to bottom edge
+  if (
+    abs(hallway1.y - (hallway2.y + hallway2.h)) <= attractionDistance &&
+    hallway1.x < hallway2.x + hallway2.w &&
+    hallway1.x + hallway1.w > hallway2.x
+  ) {
+    hallway2.y = hallway1.y - hallway2.h;
+    return true;
+  }
+
+  return false;
+}
+//   checkSharedWall(room1, room2) {
+
+//   // Check vertical overlap
+//   let verticalOverlap =
+//     room1.y < room2.y + room2.h &&
+//     room1.y + room1.h > room2.y;
+
+//   // Check horizontal overlap
+//   let horizontalOverlap =
+//     room1.x < room2.x + room2.w &&
+//     room1.x + room1.w > room2.x;
+
+//   if (room1.y + room1.h === room2.y && horizontalOverlap) {
+//     return "bottom";
+//   }
+
+//   if (room1.y === room2.y + room2.h && horizontalOverlap) {
+//     return "top";
+//   }
+
+//   if (room1.x + room1.w === room2.x && verticalOverlap) {
+//     return "right";
+//   }
+
+//   if (room1.x === room2.x + room2.w && verticalOverlap) {
+//     return "left";
+//   }
+
+//   return null;
+// }
+//   checkSharedWall(room1, room2) {
+
+//   // Check vertical overlap
+//   let verticalOverlap =
+//     room1.y < room2.y + room2.h &&
+//     room1.y + room1.h > room2.y;
+
+//   // Check horizontal overlap
+//   let horizontalOverlap =
+//     room1.x < room2.x + room2.w &&
+//     room1.x + room1.w > room2.x;
+
+//   if (room1.y + room1.h === room2.y && horizontalOverlap) {
+//     return "bottom";
+//   }
+
+//   if (room1.y === room2.y + room2.h && horizontalOverlap) {
+//     return "top";
+//   }
+
+//   if (room1.x + room1.w === room2.x && verticalOverlap) {
+//     return "right";
+//   }
+
+//   if (room1.x === room2.x + room2.w && verticalOverlap) {
+//     return "left";
+//   }
+
+//   return null;
+// }
+//   addSharedDoor(room, door) {
+
+//   for (let i = 0; i < this.rooms.length; i++) {
+
+//     let otherRoom = this.rooms[i];
+
+//     if (otherRoom === room) {
+//       continue;
+//     }
+
+//     let sharedWall = this.checkSharedWall(room, otherRoom);
+
+//     if (sharedWall === null) {
+//       continue;
+//     }
+
+//     let matchingWall = null;
+//     let matchingPosition = 0;
+
+//     // Bottom wall connects to top wall
+//     if (door.wall === "bottom" && sharedWall === "bottom") {
+//       matchingWall = "top";
+//       matchingPosition = room.x + door.position - otherRoom.x;
+//     }
+
+//     // Top wall connects to bottom wall
+//     if (door.wall === "top" && sharedWall === "top") {
+//       matchingWall = "bottom";
+//       matchingPosition = room.x + door.position - otherRoom.x;
+//     }
+
+//     // Right wall connects to left wall
+//     if (door.wall === "right" && sharedWall === "right") {
+//       matchingWall = "left";
+//       matchingPosition = room.y + door.position - otherRoom.y;
+//     }
+
+//     // Left wall connects to right wall
+//     if (door.wall === "left" && sharedWall === "left") {
+//       matchingWall = "right";
+//       matchingPosition = room.y + door.position - otherRoom.y;
+//     }
+
+//     if (matchingWall !== null) {
+
+//       let matchingDoor = new roomElements(
+//         "door",
+//         0, 0, 0, 0,
+//         otherRoom,
+//         matchingWall,
+//         matchingPosition,
+//         door.size
+//       );
+
+//       otherRoom.roomElements.push(matchingDoor);
+//     }
+//   }
+// }
 }

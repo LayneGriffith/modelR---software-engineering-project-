@@ -7,8 +7,8 @@ const params = {
   roomLength: 12, 
   roomType: "Kitchen",
   addPresetFurniture: true, 
-  addRoomPreset: function(){
-    let newRoom = new Room(2 + currentFloorPlan.rooms.length * 13, 2, 12, 12, params.roomType, "lightblue")
+  addRoomPreset: function(x = 2, y = 2){
+let newRoom = new Room(x, y, 12, 12, params.roomType, "lightblue");
     currentFloorPlan.addRoom(newRoom);
     if(params.addPresetFurniture === true){
       if(params.roomType === "Kitchen"){
@@ -301,8 +301,166 @@ if(params.furnitureType === "Bookshelf"){
 }
 
   editingRoom.furniture.push(newFurniture);
-}
+},
+//   addFloor: function() {
+//   let newFloor = new floorPlan();
+//   floors.push(newFloor);
+//   currentFloor = floors.length - 1;
+//   currentFloorPlan = floors[currentFloor];
+
+//   let originalRoomType = params.roomType;
+
+//   // Add the first bedroom
+// params.roomType = "Bedroom";
+// params.addRoomPreset(2, 2);
+
+// let bedroom1 = currentFloorPlan.rooms[currentFloorPlan.rooms.length - 1];
+
+// // Add the second bedroom
+// params.roomType = "Bedroom";
+// params.addRoomPreset(14, 2);
+
+// let bedroom2 = currentFloorPlan.rooms[currentFloorPlan.rooms.length - 1];
+
+ 
+
+//   // Restore the original room type
+//   params.roomType = originalRoomType;
+//     let door1 = new roomElements(
+//   "Door",
+//   0, 0, 0, 0,
+//   bedroom1,
+//   "bottom",
+//   4.5,
+//   3
+// );
+
+// bedroom1.roomElements.push(door1);
+//     //currentFloorPlan.addSharedDoor(bedroom1, door1);
+//     let door2 = new roomElements(
+//   "Door",
+//   0, 0, 0, 0,
+//   bedroom2,
+//   "bottom",
+//   4.5,
+//   3
+// );
+
+// bedroom2.roomElements.push(door2);
+//     //currentFloorPlan.addSharedDoor(bedroom2, door2);
+//     // Add the hallway underneath the bedrooms
+// let hallway = new roomElements(
+//   "Hallway",
+//   2,
+//   14,
+//   24,
+//   4
+// );
+
+// currentFloorPlan.hallways.push(hallway);
+// },
+  doorWall: "top",
+doorSize: 3,
+  hallwayWidth: 4,
+hallwayLength: 12,
+  placeDoor: function() {
+  if (editingRoom === null) {
+    print("Double-click a room first!");
+    return;
+  }
+
+  placingDoor = true;
+},
+  addFloor: function() {
+  let newFloor = new floorPlan();
+  floors.push(newFloor);
+  currentFloor = floors.length - 1;
+  currentFloorPlan = floors[currentFloor];
+
+  if (params.includePresetFloor === true) {
+
+
+  let originalRoomType = params.roomType;
+
+  // Bedroom 1
+  params.roomType = "Bedroom";
+  params.addRoomPreset(2, 2);
+  let bedroom1 = currentFloorPlan.rooms[currentFloorPlan.rooms.length - 1];
+
+  // Bedroom 2
+  params.addRoomPreset(14, 2);
+  let bedroom2 = currentFloorPlan.rooms[currentFloorPlan.rooms.length - 1];
+
+  // Bathroom
+  params.roomType = "Bathroom";
+  params.addRoomPreset(26, 2);
+  let bathroom = currentFloorPlan.rooms[currentFloorPlan.rooms.length - 1];
+
+  // Kitchen
+  params.roomType = "Kitchen";
+  params.addRoomPreset(2, 18);
+  let kitchen = currentFloorPlan.rooms[currentFloorPlan.rooms.length - 1];
+
+  // Dining Room
+  params.roomType = "Dining Room";
+  params.addRoomPreset(14, 18);
+  let diningRoom = currentFloorPlan.rooms[currentFloorPlan.rooms.length - 1];
+
+  // Living Room
+  params.roomType = "Living Room";
+  params.addRoomPreset(26, 18);
+  let livingRoom = currentFloorPlan.rooms[currentFloorPlan.rooms.length - 1];
+
+  // Restore original room type
+  params.roomType = originalRoomType;
+
+  // Bedroom doors
+  let door1 = new roomElements("Door", 0, 0, 0, 0, bedroom1, "bottom", 4.5, 3);
+  bedroom1.roomElements.push(door1);
+
+  let door2 = new roomElements("Door", 0, 0, 0, 0, bedroom2, "bottom", 4.5, 3);
+  bedroom2.roomElements.push(door2);
+
+  // Bathroom door
+  let bathroomDoor = new roomElements("Door", 0, 0, 0, 0, bathroom, "bottom", 4.5, 3);
+  bathroom.roomElements.push(bathroomDoor);
+
+  // Kitchen door facing hallway
+  let kitchenDoor = new roomElements("Door", 0, 0, 0, 0, kitchen, "top", 4.5, 3);
+  kitchen.roomElements.push(kitchenDoor);
+
+  // Dining room door facing hallway
+  let diningDoor = new roomElements("Door", 0, 0, 0, 0, diningRoom, "top", 4.5, 3);
+  diningRoom.roomElements.push(diningDoor);
+
+  // Living room door facing hallway
+  let livingDoor = new roomElements("Door", 0, 0, 0, 0, livingRoom, "top", 4.5, 3);
+  livingRoom.roomElements.push(livingDoor);
+
+  // Hallway
+  let hallway = new roomElements("Hallway", 2, 14, 36, 4);
+  currentFloorPlan.hallways.push(hallway);
+  }
+},
+  addHallway: function() {
+  let newHallway = new roomElements(
+    "Hallway",
+    20,
+    2,
+    params.hallwayWidth,
+    params.hallwayLength
+  );
+
+  currentFloorPlan.hallways.push(newHallway);
+},
+  includePresetFloor: false,
+  removeDoor: function() {
+  removingDoor = true;
+  placingDoor = false;
+    print("REMOVE BUTTON CLICKED");
+},
 };
+
 
 function draw() {
   background(220);
